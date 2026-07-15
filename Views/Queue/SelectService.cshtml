@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Choose Service";
+}
+
+<link rel="stylesheet" href="~/css/selectservice.css" />
+
+<div class="service-page">
+
+    <div class="header">
+        <h1>Select an Airline Service</h1>
+        <p>Choose the service you would like to join and get your queue ticket.</p>
+    </div>
+
+
+    <div class="service-grid">
+
+
+        <div class="service-card">
+
+            <h2>Check-In</h2>
+
+            <p>
+                Complete your flight check-in process.
+            </p>
+
+            <form asp-controller="Queue" asp-action="GenerateTicket" method="post">
+                <button type="submit" name="service" value="Check-In">
+                    Get Ticket
+                </button>
+            </form>
+
+        </div>
+
+
+
+        <div class="service-card">
+
+
+            <h2>Baggage</h2>
+
+            <p>
+                Drop off or collect your baggage.
+            </p>
+
+            <form asp-controller="Queue" asp-action="GenerateTicket" method="post">
+                <button type="submit" name="service" value="Baggage">
+                     Get Ticket
+                </button>
+            </form>
+
+        </div>
+
+
+
+        <div class="service-card">
+
+
+            <h2>Ticket Booking</h2>
+
+            <p>
+                Book or modify your flight ticket.
+            </p>
+
+            <form asp-controller="Queue" asp-action="GenerateTicket" method="post">
+                <button type="submit" name="service" value="Ticket Booking">
+                    Get Ticket
+                </button>
+            </form>
+
+        </div>
+
+
+
+        <div class="service-card">
+
+
+            <h2>Customer Support</h2>
+
+            <p>
+                Get help from airline staff.
+            </p>
+
+            <form asp-controller="Queue" asp-action="GenerateTicket" method="post">
+                <button type="submit" name="service" value="Customer Support">
+                    Get Ticket
+                </button>
+            </form>
+
+        </div>
+
+
+    </div>
+
+</div>

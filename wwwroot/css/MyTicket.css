@@ -1,0 +1,118 @@
+body {
+    font-family: "Times New Roman", Times, serif;
+    background: #f4f7f4;
+    color: #1f2937;
+}
+
+
+.ticket-container {
+
+    width: 90%;
+    max-width: 700px;
+    margin: 50px auto;
+
+}
+
+
+/* No ticket */
+
+.no-ticket {
+
+    background:white;
+    padding:40px;
+    text-align:center;
+
+    border-radius:6px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+
+}
+
+
+.no-ticket h2 {
+
+    color:#15803d;
+
+}
+
+
+.btn {
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:12px 30px;
+
+    background:#15803d;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:5px;
+
+}
+
+
+
+/* Ticket Card */
+
+
+.ticket-card {
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:6px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+
+}
+
+
+.ticket-card h1 {
+
+    text-align:center;
+
+    color:#15803d;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.ticket-number {
+
+    text-align:center;
+
+    font-size:55px;
+
+    font-weight:bold;
+
+    color:#15803d;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.ticket-info p {
+
+    font-size:18px;
+
+    padding:10px 0;
+
+    border-bottom:1px solid #eee;
+
+}
+
+
+.ticket-info strong {
+
+    color:#15803d;
+
+}
