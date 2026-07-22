@@ -1,107 +1,185 @@
 using AirlineQueueSystem.Web.Data;
 using AirlineQueueSystem.Web.Models;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 using AirlineQueueSystem.Web.ViewModels;
+using AirlineQueueSystem.Web.Hubs;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.EntityFrameworkCore.Diagnostics;
-using Microsoft.VisualBasic;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
+using Microsoft.EntityFrameworkCore;
 
-[Authorize(Roles= "Staff")]
-public class StaffController : Controller {
+[Authorize(Roles = "Staff")]
+public class StaffController : Controller
+{
+    private readonly ApplicationDbContext _context;
+    private readonly IHubContext<QueueHub> _hub;
 
-private readonly ApplicationDbContext _context;
 
-public StaffController(ApplicationDbContext context)
+    public StaffController(
+        ApplicationDbContext context,
+        IHubContext<QueueHub> hub)
     {
         _context = context;
-
+        _hub = hub;
     }
-public async Task<IActionResult> Dashboard()
+
+
+
+    // Staff Dashboard
+    [HttpGet]
+    public async Task<IActionResult> Dashboard()
     {
-        var model = new StaffDashboardViewModel {
-        CheckInTickets = _context.QueueTickets
-        .Where(x=>x.ServiceType == "Check-In" && x.Status != "Completed")
+        var model = new StaffDashboardViewModel
+        {
+            CheckInTickets = await _context.QueueTickets
+                .Where(x => x.ServiceType == "Check-In"
+                         && x.Status != "Completed")
                 .OrderBy(x => x.QueuePosition)
-                .ToList(),
-            
-            BaggageTickets = _context.QueueTickets
-            .Where(x=>x.ServiceType == "Baggage" && x.Status != "Completed")
-            .OrderBy(x=> x.QueuePosition)
-            .ToList(),
+                .ToListAsync(),
 
-            BookingTickets = _context.QueueTickets
-            .Where(x=> x.ServiceType == "Ticket Booking" && x.Status !="Completed")
-            .OrderBy(x=>x.QueuePosition)
-            .ToList(),
 
-            CustomerSupportTickets = _context.QueueTickets
-            .Where(x => x.ServiceType == "Customer Support"
-                     && x.Status != "Completed")
-            .OrderBy(x => x.QueuePosition)
-            .ToList()
+            BaggageTickets = await _context.QueueTickets
+                .Where(x => x.ServiceType == "Baggage"
+                         && x.Status != "Completed")
+                .OrderBy(x => x.QueuePosition)
+                .ToListAsync(),
+
+
+            BookingTickets = await _context.QueueTickets
+                .Where(x => x.ServiceType == "Ticket Booking"
+                         && x.Status != "Completed")
+                .OrderBy(x => x.QueuePosition)
+                .ToListAsync(),
+
+
+            CustomerSupportTickets = await _context.QueueTickets
+                .Where(x => x.ServiceType == "Customer Support"
+                         && x.Status != "Completed")
+                .OrderBy(x => x.QueuePosition)
+                .ToListAsync()
         };
-return View(model);
-}
 
-public void RecalculateQueue(string Service) {
-        var WaitingTickets = _context.QueueTickets
-        .Where(t=>t.ServiceType == Service && t.Status == "Waiting")
-        .OrderBy(t => t.CreatedAt).ToList();
 
-int position = 1;
-        foreach (var ticket in WaitingTickets) {
+        return View(model);
+    }
+
+
+
+
+
+    // Update queue positions
+    private async Task RecalculateQueue(string service)
+    {
+        var waitingTickets = await _context.QueueTickets
+            .Where(t =>
+                t.ServiceType == service &&
+                t.Status == "Waiting")
+            .OrderBy(t => t.CreatedAt)
+            .ToListAsync();
+
+
+        int position = 1;
+
+
+        foreach(var ticket in waitingTickets)
+        {
             ticket.QueuePosition = position;
             position++;
         }
-        _context.SaveChanges();
+
+
+        await _context.SaveChangesAsync();
     }
 
-[HttpPost]
-public IActionResult CallNext(string service)
-{
-    // Make sure only one ticket is being served for this service
-    var servingTicket = _context.QueueTickets
-        .FirstOrDefault(t =>
-            t.ServiceType == service &&
-            t.Status == "Serving");
 
-    if (servingTicket != null)
-    {
-        return RedirectToAction(nameof(Dashboard));
-    }
 
-    // Get the next waiting passenger
-    var nextTicket = _context.QueueTickets
-        .Where(t =>
-            t.ServiceType == service &&
-            t.Status == "Waiting")
-        .OrderBy(t => t.QueuePosition)
-        .FirstOrDefault();
 
-    if (nextTicket == null)
-    {
-        return RedirectToAction(nameof(Dashboard));
-    }
 
-    nextTicket.Status = "Serving";
 
-    _context.SaveChanges();
-
-    return RedirectToAction(nameof(Dashboard));
-}
-
+    // Call next passenger
     [HttpPost]
-    public IActionResult CompleteTicket(int Id)
+    public async Task<IActionResult> CallNext(string service)
     {
-        var ticket = _context.QueueTickets.FirstOrDefault(t=>t.Id == Id);
+        // Check if someone is already being served
+        var servingTicket = await _context.QueueTickets
+            .FirstOrDefaultAsync(t =>
+                t.ServiceType == service &&
+                t.Status == "Serving");
+
+
+        if(servingTicket != null)
+        {
+            return RedirectToAction(nameof(Dashboard));
+        }
+
+
+
+        // Get next waiting ticket
+        var nextTicket = await _context.QueueTickets
+            .Where(t =>
+                t.ServiceType == service &&
+                t.Status == "Waiting")
+            .OrderBy(t => t.QueuePosition)
+            .FirstOrDefaultAsync();
+
+
+
+        if(nextTicket == null)
+        {
+            return RedirectToAction(nameof(Dashboard));
+        }
+
+
+
+        nextTicket.Status = "Serving";
+
+
+        await _context.SaveChangesAsync();
+
+
+        // Notify passengers instantly
+        await _hub.Clients.All.SendAsync("QueueUpdated");
+
+
+        return RedirectToAction(nameof(Dashboard));
+    }
+
+
+
+
+
+
+
+    // Complete current ticket
+    [HttpPost]
+    public async Task<IActionResult> CompleteTicket(int id)
+    {
+        var ticket = await _context.QueueTickets
+            .FirstOrDefaultAsync(t => t.Id == id);
+
+
+
         if(ticket == null)
         {
             return NotFound();
         }
+
+
+
         ticket.Status = "Completed";
-        _context.SaveChanges();
-        RecalculateQueue(ticket.ServiceType);
+
+
+        await _context.SaveChangesAsync();
+
+
+
+        await RecalculateQueue(ticket.ServiceType);
+
+
+
+        await _hub.Clients.All.SendAsync("QueueUpdated");
+
+
+
         return RedirectToAction(nameof(Dashboard));
     }
 }

@@ -41,6 +41,14 @@ namespace AirlineQueueSystem.Web.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<string>("EmployeeId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
 
@@ -155,12 +163,12 @@ namespace AirlineQueueSystem.Web.Migrations
                         new
                         {
                             Id = 2,
-                            Name = "Security Check"
+                            Name = "Customer Support"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Boarding"
+                            Name = "Ticket"
                         },
                         new
                         {

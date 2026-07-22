@@ -1,8 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Identity;
 using AirlineQueueSystem.Web.Data;
 using AirlineQueueSystem.Web.Models;
-using Microsoft.AspNetCore.Identity;
+using AirlineQueueSystem.Web.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace AirlineQueueSystem.Web.Controllers;
@@ -10,126 +11,135 @@ namespace AirlineQueueSystem.Web.Controllers;
 [Authorize]
 public class QueueController : Controller
 {
-        private readonly ApplicationDbContext _context;
-        private readonly  UserManager<ApplicationUser> _userManager;
-        public QueueController(
+    private readonly ApplicationDbContext _context;
+    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IQueueService _queueService;
+
+    public QueueController(
         ApplicationDbContext context,
-        UserManager<ApplicationUser> userManager)
+        UserManager<ApplicationUser> userManager,
+        IQueueService queueService)
     {
         _context = context;
         _userManager = userManager;
+        _queueService = queueService;
     }
 
+
+    // Display service selection page
+    [HttpGet]
     public IActionResult SelectService()
     {
         return View();
     }
-        [HttpPost]
-public async Task<IActionResult> GenerateTicket(string service)
-{
-    var passenger = await _userManager.GetUserAsync(User);
 
-    if (passenger == null)
+
+    // Generate passenger ticket
+    [HttpPost]
+    public async Task<IActionResult> GenerateTicket(string service)
     {
-        return Challenge();
-    }
+        var passenger = await _userManager.GetUserAsync(User);
+
+        if (passenger == null)
+        {
+            return Challenge();
+        }
 
 
-    // Check if passenger already has an active ticket
+        // Check existing active ticket
+        var existingTicket = await _context.QueueTickets
+            .FirstOrDefaultAsync(q =>
+                q.PassengerId == passenger.Id &&
+                (q.Status == "Waiting" || q.Status == "Serving"));
 
-    var existingTicket = await _context.QueueTickets
-        .FirstOrDefaultAsync(q =>
-            q.PassengerId == passenger.Id &&
-            (q.Status == "Waiting" || q.Status == "Serving"));
+
+        if (existingTicket != null)
+        {
+            return RedirectToAction(
+                "Ticket",
+                new { id = existingTicket.Id }
+            );
+        }
 
 
-    if (existingTicket != null)
-    {
+        // Generate new ticket using service
+        var ticket = await _queueService.GenerateTicketAsync(
+            passenger,
+            service
+        );
+
+
         return RedirectToAction(
             "Ticket",
-            new { id = existingTicket.Id }
+            new { id = ticket.Id }
         );
     }
 
 
 
-    // Generate new ticket only if no active ticket exists
-
-    var ticket = new QueueTicket
+    // Display generated ticket
+    [HttpGet]
+    public async Task<IActionResult> Ticket(int id)
     {
-        PassengerId = passenger.Id,
-
-        ServiceType = service,
-
-        Status = "Waiting",
-
-        CreatedAt = DateTime.Now
-    };
+        var ticket = await _context.QueueTickets
+            .FirstOrDefaultAsync(q => q.Id == id);
 
 
-    // Generate ticket number
+        if (ticket == null)
+        {
+            return NotFound();
+        }
 
-    var count = await _context.QueueTickets.CountAsync();
 
-    string prefix = service switch
+        return View(ticket);
+    }
+
+
+
+    // Display passenger current ticket
+    [HttpGet]
+    public async Task<IActionResult> MyTicket()
+    {
+        var passenger = await _userManager.GetUserAsync(User);
+
+
+        if (passenger == null)
+        {
+            return Challenge();
+        }
+
+
+        var ticket = await _context.QueueTickets
+            .Where(q => q.PassengerId == passenger.Id)
+            .OrderByDescending(q => q.CreatedAt)
+            .FirstOrDefaultAsync();
+
+
+        return View(ticket);
+    } 
+    [HttpPost]
+public async Task<IActionResult> CancelTicket(int id)
 {
-    "Check-In" => "C",
-    "Baggage" => "B",
-    "Ticket Booking" => "T",
-    "Customer Support" => "S",
-    _ => "Q"
-};
+
+    var ticket = await _context.QueueTickets
+        .FirstOrDefaultAsync(x => x.Id == id);
 
 
-var lastTicketNumber = await _context.QueueTickets
-    .Where(q => q.ServiceType == service)
-    .CountAsync();
-
-
-ticket.TicketNumber = prefix + (lastTicketNumber + 1).ToString("000");
-ticket.QueuePosition = await _context.QueueTickets
-    .CountAsync(q =>
-        q.ServiceType == service &&
-        q.Status == "Waiting") + 1;
-
-
-    _context.QueueTickets.Add(ticket);
-
-    await _context.SaveChangesAsync();
-
-
-    return RedirectToAction(
-        "Ticket",
-        new { id = ticket.Id }
-    );
-}
-        public IActionResult Ticket(int id)
-{
-    var ticket = _context.QueueTickets
-        .FirstOrDefault(q => q.Id == id);
-
-    if (ticket == null)
+    if(ticket == null)
     {
         return NotFound();
     }
 
-    return View(ticket);
-}
 
-        public async Task<IActionResult> MyTicket()
-{
-    var passenger = await _userManager.GetUserAsync(User);
-
-    if (passenger == null)
+    if(ticket.Status == "Waiting")
     {
-        return Challenge();
+        _context.QueueTickets.Remove(ticket);
+
+        await _context.SaveChangesAsync();
     }
 
-    var ticket = _context.QueueTickets
-        .Where(q => q.PassengerId == passenger.Id)
-        .OrderByDescending(q => q.CreatedAt)
-        .FirstOrDefault();
 
-    return View(ticket);
+    return RedirectToAction("Dashboard");
+
 }
 }

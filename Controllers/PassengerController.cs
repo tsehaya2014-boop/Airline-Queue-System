@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace AirlineQueueSystem.Web.Controllers;
 
-[Authorize]
+[Authorize(Roles ="Passenger")]
 public class PassengerController : Controller
 {
      private readonly ApplicationDbContext _context;

@@ -51,6 +51,22 @@
                     @Model.CreatedAt.ToString("f")
                 </p>
 
+
+                @if(Model.Status == "Waiting")
+                {
+                    <form asp-action="CancelTicket" method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.Id" />
+
+                        <button class="cancel-ticket">
+                            Cancel Ticket
+                        </button>
+
+                    </form>
+                }
+
             </div>
 
         </div>

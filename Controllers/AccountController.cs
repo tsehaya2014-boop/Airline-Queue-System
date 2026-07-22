@@ -50,9 +50,20 @@ public class AccountController : Controller
 
                 );
 
-                if(result.Succeeded)
-                {
-                    return RedirectToAction ("Dashboard", "Passenger");
+                if(result.Succeeded) {
+                     if (await _userManager.IsInRoleAsync(user, "Admin"))
+    {
+        return RedirectToAction("Users", "Admin");
+    }
+                if (await _userManager.IsInRoleAsync(user, "Passenger"))
+                 {
+                    return RedirectToAction("Dashboard", "Passenger");
+                    }
+
+                    if (await _userManager.IsInRoleAsync(user, "Staff"))
+                            {
+                        return RedirectToAction("Dashboard", "Staff");
+                                }
                 }
             }
         ModelState.AddModelError("", "Invalid email or password");
@@ -74,6 +85,7 @@ public class AccountController : Controller
             var result = await _userManager.CreateAsync(user, model.Password);
             if(result.Succeeded)
             {
+                await _userManager.AddToRoleAsync(user,"Passenger");
                 await _signInManager.SignInAsync(user, false);
                 return RedirectToAction("Dashboard", "Passenger");
             }

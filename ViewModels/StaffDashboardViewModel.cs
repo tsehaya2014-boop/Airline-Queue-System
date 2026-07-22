@@ -1,8 +1,4 @@
 using AirlineQueueSystem.Web.Models;
-using Microsoft.VisualBasic;
-using AirlineQueueSystem.Web.Data;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace AirlineQueueSystem.Web.ViewModels;
 

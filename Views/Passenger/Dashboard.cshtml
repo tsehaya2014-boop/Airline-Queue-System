@@ -185,3 +185,19 @@ else
     </section>
 
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+
+<script>
+const connection = new signalR.HubConnectionBuilder()
+    .withUrl("/queueHub")
+    .build();
+
+connection.on("QueueUpdated", function () {
+
+    location.reload();
+
+});
+
+connection.start();
+</script>
