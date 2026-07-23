@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/AirlineQueueSystem.Web/">
+    <Project Path="AirlineQueueSystem.Web/AirlineQueueSystem.Web.csproj" />
+  </Folder>
+  <Project Path="AirlineQueueSystem.Tests/AirlineQueueSystem.Tests.csproj" />
+</Solution>

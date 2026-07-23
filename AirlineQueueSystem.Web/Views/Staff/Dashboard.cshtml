@@ -1,0 +1,185 @@
+@model AirlineQueueSystem.Web.ViewModels.StaffDashboardViewModel
+
+@{
+    ViewData["Title"] = "Staff Dashboard";
+}
+
+<link rel="stylesheet" href="~/css/staffdashboard.css" />
+
+<div class="staff-dashboard">
+
+    <div class="header">
+        <h1>Ethiopian Airlines</h1>
+        <p>Easily Manage Passengers</p>
+    </div>
+
+    <div class="service-grid">
+
+        <!-- Check-In -->
+        <div class="service-card">
+
+            <h2>Check-In</h2>
+
+            @if (Model.CheckInTickets.Any())
+            {
+                foreach (var ticket in Model.CheckInTickets)
+                {
+                    <div class="ticket-row">
+
+                        <div>
+                            <strong>@ticket.TicketNumber</strong><br />
+                            <small>@ticket.Status</small>
+                        </div>
+
+                        @if (ticket.Status == "Waiting")
+                        {
+                            <form asp-action="CallNext" method="post">
+                                <input type="hidden" name="service" value="Check-In" />
+                                  <button class="call-btn"> Call Next  </button>
+                                  </form>
+                        }
+                        else
+                        {
+                            <form asp-action="CompleteTicket" method="post">
+                                <input type="hidden" name="id" value="@ticket.Id" />
+                                <button class="complete-btn">Complete</button>
+                            </form>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No passengers waiting.</p>
+            }
+
+        </div>
+
+        <!-- Baggage -->
+        <div class="service-card">
+
+            <h2>Baggage</h2>
+
+            @if (Model.BaggageTickets.Any())
+            {
+                foreach (var ticket in Model.BaggageTickets)
+                {
+                    <div class="ticket-row">
+
+                        <div>
+                            <strong>@ticket.TicketNumber</strong><br />
+                            <small>@ticket.Status</small>
+                        </div>
+
+                        @if (ticket.Status == "Waiting")
+                        {
+                            <form asp-action="CallNext" method="post">
+                                <input type="hidden" name="service" value="Baggage" />
+                                  <button class="call-btn"> Call Next </button>
+                                  </form>
+            
+                        }
+                        else
+                        {
+                            <form asp-action="CompleteTicket" method="post">
+                                <input type="hidden" name="id" value="@ticket.Id" />
+                                <button class="complete-btn">Complete</button>
+                            </form>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No passengers waiting.</p>
+            }
+
+        </div>
+
+        <!-- Ticket Booking -->
+        <div class="service-card">
+
+            <h2>Ticket Booking</h2>
+
+            @if (Model.BookingTickets.Any())
+            {
+                foreach (var ticket in Model.BookingTickets)
+                {
+                    <div class="ticket-row">
+
+                        <div>
+                            <strong>@ticket.TicketNumber</strong><br />
+                            <small>@ticket.Status</small>
+                        </div>
+
+                        @if (ticket.Status == "Waiting")
+                        {
+                            <form asp-action="CallNext" method="post">
+                                <input type="hidden" name="service" value="Ticket Booking" />
+                                  <button class="call-btn"> Call Next </button>
+                                  </form>
+                                  }
+                        else
+                        {
+                            <form asp-action="CompleteTicket" method="post">
+                                <input type="hidden" name="id" value="@ticket.Id" />
+                                <button class="complete-btn">Complete</button>
+                            </form>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No passengers waiting.</p>
+            }
+
+        </div>
+
+        <!-- Customer Support -->
+        <div class="service-card">
+
+            <h2>Customer Support</h2>
+
+            @if (Model.CustomerSupportTickets.Any())
+            {
+                foreach (var ticket in Model.CustomerSupportTickets)
+                {
+                    <div class="ticket-row">
+
+                        <div>
+                            <strong>@ticket.TicketNumber</strong><br />
+                            <small>@ticket.Status</small>
+                        </div>
+
+                        @if (ticket.Status == "Waiting")
+                        {
+                            <form asp-action="CallNext" method="post">
+                                <input type="hidden" name="id" value="Customer Support" />
+                                <button class="call-btn">Call Next</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="CompleteTicket" method="post">
+                                <input type="hidden" name="id" value="@ticket.Id" />
+                                <button class="complete-btn">Complete</button>
+                            </form>
+                        }
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p>No passengers waiting.</p>
+            }
+
+        </div>
+
+    </div>
+
+</div>

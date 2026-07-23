@@ -1,0 +1,56 @@
+@baseUrl = https://localhost:7062
+###
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "bezawitberhan070@gmail.com",
+    "password": "Beza@97"
+}
+
+###
+###Get Current Queue
+GET {{baseUrl}}/api/queue
+Accept: application/json
+###
+###Get Queue Statistics
+GET {{baseUrl}}/api/statistics
+Accept: application/json
+###
+###Currently Serving
+GET {{baseUrl}}/api/display/serving
+Accept: application/json
+
+###
+###Get My Ticket
+GET {{baseUrl}}/api/passenger/ticket
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2ZjU5NDlkOC04NDc0LTQwN2UtOTNkNy1hMTVlNGVmOTM0Y2IiLCJlbWFpbCI6ImJlemF3aXRiZXJoYW4wNzBAZ21haWwuY29tIiwiZXhwIjoxNzg0NzIzMDAzfQ.7NTcms35Lurpai-GapYeAJjiBQqEzsHWb02MJDLCwdU
+###
+###Passenger History
+GET {{baseUrl}}/api/passenger/history
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2ZjU5NDlkOC04NDc0LTQwN2UtOTNkNy1hMTVlNGVmOTM0Y2IiLCJlbWFpbCI6ImJlemF3aXRiZXJoYW4wNzBAZ21haWwuY29tIiwiZXhwIjoxNzg0NzIzMDAzfQ.7NTcms35Lurpai-GapYeAJjiBQqEzsHWb02MJDLCwdU
+
+###
+### Waiting Tickets
+GET {{baseUrl}}/api/staff/waiting
+Accept: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+###
+### Call Next Passenger
+POST {{baseUrl}}/api/staff/next
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+###Complete Ticket
+POST {{baseUrl}}/api/staff/5/complete
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+###Cancel Ticket
+POST {{baseUrl}}/api/staff/5/cancel
+Authorization: Bearer YOUR_TOKEN_HERE
