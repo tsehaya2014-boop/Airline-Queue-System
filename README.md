@@ -28,6 +28,3 @@ management solution and can be adapted for different service environments where 
 
 The main purpose of this project is to demonstrate the implementation of modern software development practices 
 using the .NET ecosystem, including backend development, API design, database management, testing, and deployment workflows.
-- GitHub Actions (CI Pipeline)
-- HTML/CSS/JavaScript
-- Razor Views
