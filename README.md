@@ -6,11 +6,10 @@ This project is a sample application built using the .NET framework. It includes
 - Unit testing
 - Exception and error handling
 - MVC architecture
-- Controller-based Web API
+- Controller-based Web API(API Endpoints were tested using REST Client and Swagger)
 - Database integration using Entity Framework
-- Authentication and authorization
+- Authentication and authorization(using JWT)
 - Service-layer architecture
-- Clean project organization
 
 ## Description
 
