@@ -1,8 +1,7 @@
 # Queue Ticket Management System
 ## Project Overview
 
-This project is a sample application built using the .NET framework. It demonstrates the key concepts and technologies covered in the required internship program, including:
-
+This project is a sample application built using the .NET framework. It includes:
 - CI/CD pipelines
 - Unit testing
 - Exception and error handling
