@@ -1,0 +1,280 @@
+/* ===============================
+   Passenger My Ticket Page
+   =============================== */
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: "Times New Roman", Times, serif;
+
+    background: #f4f7f4;
+
+    color: #1f2937;
+
+}
+
+
+
+/* Main Container */
+
+.ticket-container {
+
+    width:90%;
+
+    max-width:700px;
+
+    margin:50px auto;
+
+}
+
+
+
+/* ===============================
+   No Ticket Section
+   =============================== */
+
+
+.no-ticket {
+
+    background:white;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:6px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+
+}
+
+
+
+.no-ticket h2 {
+
+    color:#15803d;
+
+    font-size:28px;
+
+}
+
+
+
+.no-ticket p {
+
+    font-size:18px;
+
+    color:#555;
+
+}
+
+
+
+/* Select Service Button */
+
+.btn {
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:12px 30px;
+
+    background:#15803d;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:5px;
+
+    font-size:17px;
+
+}
+
+
+
+.btn:hover {
+
+    background:#166534;
+
+}
+
+
+
+/* ===============================
+   Ticket Card
+   =============================== */
+
+
+.ticket-card {
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:6px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+
+}
+
+
+
+.ticket-card h1 {
+
+    text-align:center;
+
+    color:#15803d;
+
+    font-size:32px;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* Ticket Number */
+
+.ticket-number {
+
+    text-align:center;
+
+    font-size:55px;
+
+    font-weight:bold;
+
+    color:#15803d;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* Ticket Information */
+
+.ticket-info p {
+
+    font-size:18px;
+
+    padding:12px 0;
+
+    border-bottom:1px solid #eee;
+
+}
+
+
+
+.ticket-info p:last-of-type {
+
+    border-bottom:none;
+
+}
+
+
+
+.ticket-info strong {
+
+    color:#15803d;
+
+}
+
+
+
+/* ===============================
+   Cancel Ticket Button
+   =============================== */
+
+
+.ticket-info form {
+
+    text-align:center;
+
+    margin-top:25px;
+
+}
+
+
+
+.cancel-ticket {
+
+    background:#b91c1c;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 35px;
+
+    border-radius:5px;
+
+    cursor:pointer;
+
+    font-family:"Times New Roman", Times, serif;
+
+    font-size:17px;
+
+}
+
+
+
+.cancel-ticket:hover {
+
+    background:#991b1b;
+
+}
+
+
+
+.cancel-ticket:active {
+
+    transform:scale(0.97);
+
+}
+
+
+
+/* ===============================
+   Mobile Responsive
+   =============================== */
+
+
+@media(max-width:600px){
+
+
+    .ticket-container {
+
+        width:95%;
+
+    }
+
+
+    .ticket-card,
+    .no-ticket {
+
+        padding:25px;
+
+    }
+
+
+    .ticket-number {
+
+        font-size:42px;
+
+    }
+
+
+    .cancel-ticket {
+
+        width:100%;
+
+    }
+
+}
