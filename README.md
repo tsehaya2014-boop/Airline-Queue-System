@@ -27,4 +27,5 @@ management solution and can be adapted for different service environments where 
 ## Purpose
 
 The main purpose of this project is to demonstrate the implementation of modern software development practices 
-using the .NET ecosystem, including backend development, API design, database management, testing, and deployment workflows.
+using the .NET ecosystem, including backend development, API design, database management and testing.
+It incorporates some DevOps practices through Git-based version control, automated CI pipelines using GitHub Actions, automated builds, and unit testing workflows to ensure code quality and reliability.
