@@ -9,6 +9,7 @@ using AirlineQueueSystem.Web.Mapping;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using AirlineQueueSystem.Web.MiddleWare;
 
 //Creates the application builder. It loads configuration, services and environment settings.
 var builder = WebApplication.CreateBuilder(args);
@@ -110,7 +111,7 @@ app.UseSwaggerUI(c=>
     c.SwaggerEndpoint("/swagger/v1/swagger.json","AirlineQueueSystem API v1" );
 });
 }
-
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting(); //Enables route matching

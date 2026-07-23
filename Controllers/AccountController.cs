@@ -23,6 +23,7 @@ public class AccountController : Controller
     [HttpGet]
     public IActionResult Register()
     {
+
         return View();
     }
 
@@ -68,6 +69,8 @@ public class AccountController : Controller
             }
         ModelState.AddModelError("", "Invalid email or password");
         }
+        if (!ModelState.IsValid)
+    return BadRequest(ModelState);
         return View(model);
     }
 
@@ -95,7 +98,8 @@ public class AccountController : Controller
                 ModelState.AddModelError("", error.Description);
             }
         }
-
+if (!ModelState.IsValid)
+    return BadRequest(ModelState);
         return View(model);
     }
 
@@ -103,6 +107,8 @@ public class AccountController : Controller
 [ValidateAntiForgeryToken]
 public async Task<IActionResult> Logout()
 {
+    if (!ModelState.IsValid)
+    return BadRequest(ModelState);
     await _signInManager.SignOutAsync();
 
     return RedirectToAction("Index", "Home");

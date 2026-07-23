@@ -7,10 +7,12 @@ namespace AirlineQueueSystem.Web.Services;
 public class QueueService : IQueueService
 {
     private readonly ApplicationDbContext _context;
+    private readonly ILogger<QueueService> _logger;
 
-    public QueueService(ApplicationDbContext context)
+    public QueueService(ApplicationDbContext context, ILogger<QueueService> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     public QueueTicket? GetActiveTicket(string passengerId)
@@ -76,6 +78,21 @@ public class QueueService : IQueueService
         _context.QueueTickets.Add(ticket);
 
         await _context.SaveChangesAsync();
+        _logger.LogInformation(
+            "Ticket {TicketNumber} generated for passenger {PassengerId} ({Service})",
+           ticket.TicketNumber,
+           passenger.Id,
+           service
+        );
+
+        if(existing !=null)
+        {
+            _logger.LogWarning(
+                "Passenger {PassengerId} attempted to generate another active ticket.",
+                passenger.Id);
+
+             return existing;
+        }
 
         return ticket;
     }

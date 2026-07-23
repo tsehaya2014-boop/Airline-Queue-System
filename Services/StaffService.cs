@@ -8,9 +8,11 @@ namespace AirlineQueueSystem.Web.Services
 public class StaffService : IStaffService
 {
     private readonly ApplicationDbContext _context;
-    public StaffService(ApplicationDbContext context)
+    private readonly ILogger<StaffService> _logger;
+    public StaffService(ApplicationDbContext context, ILogger<StaffService> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     public IEnumerable<QueueTicket> GetWaitingTickets(){
@@ -32,6 +34,11 @@ public class StaffService : IStaffService
 
         ticket.Status = "Serving";
         _context.SaveChanges();
+
+        _logger.LogInformation(
+            "Ticket {TicketNumber} is now being served.",
+            ticket.TicketNumber
+        );
         return ticket;
     }
 
@@ -47,6 +54,10 @@ public class StaffService : IStaffService
 
       _context.SaveChanges();
 
+      _logger.LogInformation(
+    "Ticket {TicketNumber} completed.",
+    ticket.TicketNumber);
+
       return true;
     }
 
@@ -59,6 +70,10 @@ public class StaffService : IStaffService
         ticket.Status="Cancelled";
 
         _context.SaveChanges();
+
+        _logger.LogInformation(
+    "Ticket {TicketNumber} cancelled.",
+    ticket.TicketNumber);
         return true;
     }
 }
