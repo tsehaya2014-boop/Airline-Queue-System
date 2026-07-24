@@ -1,56 +1,59 @@
-@baseUrl = https://localhost:7062
+@baseUrl = http://localhost:5054
+@authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjMjY4MDZjMC01YzgwLTQ4ZTItODc4Yy0wY2NmYTY4MzMzNTciLCJlbWFpbCI6InRzZWhheTk3QGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6WyJTdGFmZiIsIlBhc3NlbmdlciJdLCJleHAiOjE3ODQ4ODE5NDksImlzcyI6IkFpcmxpbmVRdWV1ZVN5c3RlbSIsImF1ZCI6IkFpcmxpbmVRdWV1ZVVzZXJzIn0.rEIJUWamCqhOc8-2NhZHwEsFXpaAXcW00zVhNs5zzgo
 ###
 ### Login
 POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
 {
-    "email": "bezawitberhan070@gmail.com",
+    "email": "Tsehay97@gmail.com",
     "password": "Beza@97"
 }
 
 ###
-###Get Current Queue
+### Get Current Queue
 GET {{baseUrl}}/api/queue
 Accept: application/json
+
 ###
-###Get Queue Statistics
+### Get Queue Statistics
 GET {{baseUrl}}/api/statistics
 Accept: application/json
+
 ###
-###Currently Serving
+### Currently Serving
 GET {{baseUrl}}/api/display/serving
 Accept: application/json
 
 ###
-###Get My Ticket
+### Get My Ticket
 GET {{baseUrl}}/api/passenger/ticket
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2ZjU5NDlkOC04NDc0LTQwN2UtOTNkNy1hMTVlNGVmOTM0Y2IiLCJlbWFpbCI6ImJlemF3aXRiZXJoYW4wNzBAZ21haWwuY29tIiwiZXhwIjoxNzg0NzIzMDAzfQ.7NTcms35Lurpai-GapYeAJjiBQqEzsHWb02MJDLCwdU
+Authorization: Bearer {{authToken}}
+
 ###
-###Passenger History
+### Passenger History
 GET {{baseUrl}}/api/passenger/history
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2ZjU5NDlkOC04NDc0LTQwN2UtOTNkNy1hMTVlNGVmOTM0Y2IiLCJlbWFpbCI6ImJlemF3aXRiZXJoYW4wNzBAZ21haWwuY29tIiwiZXhwIjoxNzg0NzIzMDAzfQ.7NTcms35Lurpai-GapYeAJjiBQqEzsHWb02MJDLCwdU
+Authorization: Bearer {{authToken}}
 
 ###
 ### Waiting Tickets
 GET {{baseUrl}}/api/staff/waiting
 Accept: application/json
-Authorization: Bearer YOUR_TOKEN_HERE
+Authorization: Bearer {{authToken}}
+
 ###
 ### Call Next Passenger
 POST {{baseUrl}}/api/staff/next
-Authorization: Bearer YOUR_TOKEN_HERE
+Authorization: Bearer {{authToken}}
 
 ###
-
-###Complete Ticket
+### Complete Ticket
 POST {{baseUrl}}/api/staff/5/complete
-Authorization: Bearer YOUR_TOKEN_HERE
+Authorization: Bearer {{authToken}}
 
 ###
-
-###Cancel Ticket
+### Cancel Ticket
 POST {{baseUrl}}/api/staff/5/cancel
-Authorization: Bearer YOUR_TOKEN_HERE
+Authorization: Bearer {{authToken}}
