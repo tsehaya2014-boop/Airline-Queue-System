@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AirlineQueueSystem.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a17c44e94c9a6637485ab834af3687ccb4cb35d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+88ccf79968f94774da96a25bc7df50eb46dc786a")]
 [assembly: System.Reflection.AssemblyProductAttribute("AirlineQueueSystem.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AirlineQueueSystem.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
